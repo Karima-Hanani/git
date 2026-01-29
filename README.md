@@ -170,7 +170,8 @@ Navigating Tagged Versions:
 
 Move back and forth between the two tagged versions, `v1` and `v1-beta`  
 
-    git checkout v1` & `git checkout v1-beta
+    git checkout v1 
+    git checkout v1-beta
 
 ## **Changed your mind?**
 
@@ -272,15 +273,6 @@ The `refs` directory contains references, which are named pointers to commits. B
 - **config** :
 
 The `config` file stores repository-specific configuration settings. This includes information about remotes, branch tracking, and local Git options. These settings only apply to the current repository.
-- **index :**
-
-The `index`, also called the staging area, is an intermediate area between the working directory and the repository history. It records which changes will be included in the next commit. When you run `git add`, files are written to the index.
-- **logs**/ :
-
-The `logs` directory records changes to references such as HEAD and branches. It keeps a history of where HEAD and branches have pointed over time. This data allows Git to recover commits using commands like `git reflog`.
-- **hooks/ :** 
-
-The `hooks` directory contains optional scripts that Git can execute at specific points in its workflow, such as before committing or after merging. These scripts can be used to enforce rules or automate tasks.
 
 **Latest Object Hash**:
 
@@ -295,15 +287,6 @@ The `hooks` directory contains optional scripts that Git can execute at specific
  print the content of this object using Git commands.
 
     git cat-file -p f7ba6d
-
-this command prints :
-
-```bash
-The tree hash (snapshot of the project)
-The parent commit 
-The author and committer
-The commit message
-```
 
 **Dumping Directory Tree**:
 
@@ -394,11 +377,6 @@ output :
 * f7ba6d0 creating the makefile
 * 476ae70 moving hello.sh to lib
 * d018262 add author
-| * 16eecb6 (refs/stash) WIP on main: 3ebe18e adding commit for line 4 & 5
-|/| 
-
-| * 742bdff index on main: 3ebe18e adding commit for line 4 & 5
-|/  
 * 3ebe18e (tag: v1) adding commit for line 4 & 5
 * d1b9aa3 (tag: v1-beta) commit the third line
 * fa7eb94 initial commit : hello world script
@@ -518,7 +496,9 @@ Fast-forward
 Explain fast-forwarding and the difference between merging and rebasing.
 
 - **Fast-Forward** :
+
 Fast-forward happens when Git can move a branch pointer forward without creating a new commit. There is **no divergence** between branches.
+
 before :
 
 ```bash
@@ -527,7 +507,7 @@ A---B---C   (main)
           D---E   (greet)
 ```
 
-     after :
+after :
 
 ```bash
 A---B---C---D---E   (main, greet)
@@ -535,9 +515,9 @@ A---B---C---D---E   (main, greet)
 
 - **Merge**:
     
-    Merge combines two branches and keeps their full history. Creates a merge ****commit if branches diverged.
-    
-    before :
+Merge combines two branches and keeps their full history. Creates a merge commit if branches diverged.
+
+before :
     
 
 ```bash
@@ -546,7 +526,7 @@ A---B---C   (main)
       D---E   (greet)
 ```
 
-      after :
+after :
 
 ```bash
 A---B---C---------F   (main)
@@ -555,7 +535,9 @@ A---B---C---------F   (main)
 ```
 
 - **Rebase** : 
+
 Rebase moves your commits on top of another branch. Rewrite commit history and make history linear .
+
 before :
 
 ```bash
@@ -564,7 +546,7 @@ A---B---C   (main)
           D---E   (greet)
 ```
 
-     after : 
+after : 
 
 ```bash
 A---B---C---D'---E'
@@ -579,17 +561,7 @@ A---B---C---D'---E'
 Show the logs for the cloned repository.
 
 ```bash
-465e493 (HEAD -> main, origin/main, origin/greet, origin/HEAD) modify the makefile content
-2aca937 creat lib/greeter.sh and add content
-ed16c96 make hello.sh interactive
-d692ed3 add readme file
-f7ba6d0 creating the makefile
-476ae70 moving hello.sh to lib
-d018262 add author
-3ebe18e (tag: v1) adding commit for line 4 & 5
-d1b9aa3 (tag: v1-beta) commit the third line
-fa7eb94 initial commit : hello world script
-(END)
+git log --online
 ```
 
 Display the name of the remote repository and provide more information about it.
