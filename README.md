@@ -34,11 +34,13 @@ check config :
 
 A `.git` directory was created to store all version control information.
 
-check status 
+check status :
 
 ```bash
 git status
-
+```
+output :
+```bash
 On branch master
 
 No commits yet
@@ -79,13 +81,13 @@ echo "Hello, $name"
 
 Create **multiple commits from the same file** by staging only specific changes.
 
-    `git add -p hello.sh` 
+    git add -p hello.sh 
 
 prompted :
 
     Stage this hunk [y,n,q,a,d,e,?]?
 
-but there is a problem when I choose `s` 
+but there is a problem when I choose `s` :
 
 ```bash
 Sorry, cannot split this hunk
@@ -93,7 +95,7 @@ Sorry, cannot split this hunk
 
 so I decided to split it manual with `e` 
 
-- commit the third line :
+ commit the third line :
 
 ```bash
 @@ -1,3 +1,5 @@
@@ -249,6 +251,7 @@ git add Makefile
 git commit -m "create Makefile"
 ```
 
+## blobs, trees and commits
 **Exploring `.git/` Directory**:
 
 Navigate to the `.git/` directory in your project and examine its contents.You will have to explain the purpose of each subdirectory, including `objects/`, `config`, `refs`, and `HEAD` in the audit.
@@ -401,37 +404,7 @@ output :
 * fa7eb94 initial commit : hello world script
 ```
 
-explanation : 
 
-```bash
-
-*** :
-→ A commit 
-
-| :
-→ History continues on the same branch
-
-| * :
-→ A different branch’s commits
-
-/ or \ :
-→ Branch divergence or convergence
-
-Top of the graph :
-→ Most recent commits
-
-Bottom of the graph :
-→ Oldest commits 
-
-Shared commits : 
-→ Common history between branches
-
-Commits under greet 
-→ Changes only in the greet branch
-
-(refs/stash) :
-→ Temporary commits created by git stash**
-```
 
 ## **Conflicts, merging and rebasing**
 
@@ -473,11 +446,6 @@ echo "Hello, $my_name"
 >>>>>>> main
 ```
 
-explanation : 
-
-- `<<<<<<< HEAD` → current branch (`greet`)
-- `=======` → separator
-- `>>>>>>> main` → incoming changes from `main`
 
 Resolve the conflict (manually or using graphical merge tools), accept changes from `main` branch, then commit the conflict resolution.
 
